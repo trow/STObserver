@@ -1,0 +1,90 @@
+// 备份文件夹
+BACKUP ~STObserver\backup~
+
+// 信息反馈 
+AUTHOR ~yiyayiya17@hotmail.com~
+
+// 语言选择 
+LANGUAGE ~Chinese(Simplified)~ ~chs~ ~STObserver\chs\setup.tra~ 
+
+
+BEGIN @1 
+
+// STObserver Kit 
+ADD_KIT ~STObserver~ 
+
+// 职业适用武器类型   小型剑 大型剑 重击型武器 远程武器 弓类 带刺类 斧 矛
+~STObserver           0      0      1          1        0    1      0  0~
+
+// 职业武器熟练
+~STObserver       0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0~
+
+// 属性要求           力量    敏捷    体质    智力    智慧    魅力
+~STObserver             0       0       0       0       0       0~
+// 属性奖励
+~STObserver             0       0       0       0       0       0~
+// 被转职要求
+~STObserver             0       0       0       0      17       0~
+// 转职要求
+~STObserver             0       0       0      17      17       0~
+
+// 职业阵营           守序善良 守序中立 守序邪恶 中立善良 绝对中立 中立邪恶 叛逆善良 叛逆中立 叛逆邪恶
+~STObserver           0        0        0        0        1        0        0        0        0~
+
+// 可转职             战士    牧师    法师    盗贼    德鲁伊  游侠
+~STObserver             0       0       1       0       0       0~
+
+// 职业技能文件位置
+~STObserver\2da\CLABCLOB.2DA~
+
+// 适用种族2DA
+~K_C_H~
+
+// 职业禁用物品 基础职业
+~0x00004000 3~
+
+// 职业高级奖励文件名后缀
+~STO~
+
+//TOB初始武器
+~*  *  *  BAG29 RING06 RING40 * BOOT01 AMUL21 BRAC15 BELT10 * * * POTN52,5 POTN04,2 POTN14,5 SLNG05 * STAF20~
+
+// 选择职业按钮名称
+ SAY @2
+// 人物栏职业名称
+ SAY @3
+// 职业介绍
+ SAY @4
+
+// 职业技能
+COPY ~STObserver\2da\CLABCLOB.2DA~ ~override\CLABCLOB.2DA~ 
+
+// 高级奖励（设为空）
+COPY ~STObserver\2da\luSTO.2da~ ~override\luSTO.2da~ 
+
+// 复制spl文件
+COPY ~STObserver\spl\spwicmly.spl~ ~override\spwicmly.spl~
+  SAY NAME1 @5 
+  SAY NAME2 @5
+  SAY UNIDENTIFIED_DESC @6 
+  SAY DESC @6 
+
+COPY ~STObserver\spl\spwiiant.spl~ ~override\spwiiant.spl~
+  SAY NAME1 @7
+  SAY NAME2 @7
+  SAY UNIDENTIFIED_DESC @8
+  SAY DESC @8
+
+COPY ~STObserver\spl\spwijmly.spl~ ~override\spwijmly.spl~
+  SAY NAME1 @9
+  SAY NAME2 @9
+  SAY UNIDENTIFIED_DESC @10
+  SAY DESC @10
+
+COPY ~STObserver\spl\spwimfzh.spl~ ~override\spwimfzh.spl~
+  SAY NAME1 @11
+  SAY NAME2 @11
+  SAY UNIDENTIFIED_DESC @12
+  SAY DESC @12
+
+AT_INTERACTIVE_EXIT ~VIEW STObserver\readme.txt~
